@@ -1,7 +1,6 @@
 from ultralytics import YOLO
 import cv2
 import cvzone
-import math
 
 # --- Video Source ---
 # For webcam:
@@ -32,7 +31,7 @@ while True:
         break  # stop if video ends
 
     # Run detection
-    results = model(img, stream=True, conf=0.05, imgsz=960)
+    results = model(img, stream=True)
 
     for r in results:
         boxes = r.boxes
@@ -56,8 +55,10 @@ while True:
             # Display traffic command instead of raw class
             label = f"{traffic_cmd.get(cls, classNames[cls])} {conf}"
 
-            cvzone.putTextRect(img, label, (max(0, x1), max(35, y1)), scale=1.5, thickness=2)
-
+            cvzone.putTextRect(
+                img, label, (max(0, x1), max(35, y1)),
+                scale=1, thickness=2
+            )
     cv2.imshow("Traffic Light Detection", img)
 
     # Press 'q' to quit
