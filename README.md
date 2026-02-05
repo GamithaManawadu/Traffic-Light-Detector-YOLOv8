@@ -1,6 +1,6 @@
 # 🚦 Traffic Light Detector — YOLOv8
 
-A machine learning project to **detect traffic lights and classify their colors** (red, yellow, green, off) using a custom-trained YOLOv8 model.
+A machine learning project to **detect traffic lights and classify their colors with message** (red, yellow, green, off) using a custom-trained YOLOv8 model.
 
 This project:
 ✅ Uses a **custom dataset**  
@@ -47,13 +47,13 @@ Here’s a glimpse of the project in action:
   - red_light
   - green_light
   - yellow_light
-  - off
+  - off 
 
 Annotations created using **Roboflow** and exported in YOLOv8 format.
 
 ---
 
-### 2. Model Training (Google Colab)
+### 2. Model Training (using Google Colab)
 
 The model was trained in Google Colab using:
 
